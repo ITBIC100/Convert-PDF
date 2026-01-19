@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Excel ke PDF</title>
+</head>
+<body>
+    <h2>Excel ke PDF (Semua Sheet)</h2>
+
+    <form id="uploadForm">
+        <input type="file" name="file" accept=".xlsx,.xls" required>
+        <button type="submit">Generate PDF</button>
+    </form>
+
+    <script>
+        document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const formData = new FormData(e.target);
+
+            const response = await fetch("http://localhost:3000/excel-to-pdf", {
+                method: "POST",
+                body: formData
+            });
+
+            const blob = await response.blob();
+            const url = window.URL.createObjectURL(blob);
+
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "hasil-excel.pdf";
+            a.click();
+        });
+    </script>
+</body>
+</html>
