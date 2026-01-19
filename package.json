@@ -1,0 +1,7 @@
+"dependencies": {
+  "cors": "^...",
+  "express": "^...",
+  "multer": "^...",
+  "pdfkit": "^...",
+  "xlsx": "^..."
+}
